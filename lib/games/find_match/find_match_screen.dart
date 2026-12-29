@@ -1,3 +1,14 @@
 import 'package:flutter/material.dart';
-import '../animal_discovery/animal_discovery_screen.dart';
-class FindMatchScreen extends StatelessWidget { const FindMatchScreen({super.key}); @override Widget build(context) => const GameShell(title: 'Tìm cặp giống nhau', prompt: 'Con vật nào giống với mèo?', choices: ['Mèo', 'Chó', 'Vịt']); }
+
+import '../../shared/widgets/game_choice_screen.dart';
+
+class FindMatchScreen extends StatelessWidget {
+  const FindMatchScreen({super.key});
+  @override
+  Widget build(BuildContext context) => const GameChoiceScreen(
+    title: 'Tìm cặp giống nhau',
+    prompt: 'Con vật nào giống với mèo?',
+    choices: ['Mèo', 'Chó', 'Vịt'],
+    correctId: 'Mèo',
+  );
+}
