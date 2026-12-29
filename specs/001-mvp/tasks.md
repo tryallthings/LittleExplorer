@@ -9,9 +9,9 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 
 **Prerequisites**: `plan.md`, `spec.md`, `research.md`, `data-model.md`, and `quickstart.md`
 
-**Scope**: Flutter Android 10+ application; Wonder Garden; mascot MÃƒÂ¡Ã‚ÂºÃ‚Â§m; exactly the ten animals in the approved roster in `data-model.md` and related objects; five fixed mini-games; offline/local-only; caregiver-supervised; portrait phone/tablet layouts. No backend, Flame, accounts, analytics, network content, AI runtime, ads, purchases, multiplayer, or proficiency map.
+**Scope**: Flutter Android 10+ application; Wonder Garden; mascot Mầm; exactly the ten animals in the approved roster in `data-model.md` and related objects; five fixed mini-games; offline/local-only; caregiver-supervised; portrait phone/tablet layouts. No backend, Flame, accounts, analytics, network content, AI runtime, ads, purchases, multiplayer, or proficiency map.
 
-**Approved product decisions and remaining delivery gates**: Use the approved MÃƒÂ¡Ã‚ÂºÃ‚Â§m direction, recorded-human Vietnamese narration policy, ten-animal roster, and Android/QA target. Do not invent food/parent relationships or claim final artwork, recordings, media, exact QA profiles, or performance results; complete their production/review tasks before release-content sign-off.
+**Approved product decisions and remaining delivery gates**: Use the approved Mầm direction, recorded-human Vietnamese narration policy, ten-animal roster, and Android/QA target. Do not invent food/parent relationships or claim final artwork, recordings, media, exact QA profiles, or performance results; complete their production/review tasks before release-content sign-off.
 
 ## Phase 1: Setup
 
@@ -33,12 +33,12 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 **CRITICAL**: All user-story phases depend on this phase.
 
 - [X] T005 [P] Define immutable content and relationship models in `lib/core/content/models.dart`, citing `data-model.md` fields `ContentEntry.id`, `ContentEntry.kind`, `ContentEntry.displayNameVi`, `ContentEntry.imageAsset`, `ContentEntry.narrationAsset`, `ContentEntry.soundAsset`, `ContentEntry.matchKey`, `ContentEntry.tags`, `match_pair.id`, `match_pair.type`, `match_pair.leftId`, `match_pair.rightId`, `food_for.id`, `food_for.type`, `food_for.animalId`, `food_for.foodId`, `parent_of.id`, `parent_of.type`, `parent_of.parentId`, `parent_of.childId`, `garden_transform.id`, `garden_transform.type`, `garden_transform.sourceId`, `garden_transform.resultId`, and `garden_transform.action` as the canonical definitions.
-- [X] T006 [P] Define typed game configuration models in `lib/core/content/game_definitions.dart`, citing `data-model.md` fields `GameDefinition.id`, `GameDefinition.titleVi`, `GameDefinition.instructionAsset`, `GameDefinition.interactionType`, `GameDefinition.repeatable`, `GameDefinition.config`, `AnimalDiscoveryConfig.animalIds`, `MatchConfig.choiceCount`, `MatchConfig.rounds`, `MatchConfig.round.pairId`, `MatchConfig.round.choiceIds`, `FeedConfig.rounds`, `FeedConfig.round.animalId`, `FeedConfig.round.correctFoodId`, `FeedConfig.round.choiceFoodIds`, `FamilyConfig.rounds`, `FamilyConfig.round.childId`, `FamilyConfig.round.correctParentId`, `FamilyConfig.round.parentIds` with 2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“3 total candidates, and `GardenConfig.transformIds`/`garden_transform.action`.
+- [X] T006 [P] Define typed game configuration models in `lib/core/content/game_definitions.dart`, citing `data-model.md` fields `GameDefinition.id`, `GameDefinition.titleVi`, `GameDefinition.instructionAsset`, `GameDefinition.interactionType`, `GameDefinition.repeatable`, `GameDefinition.config`, `AnimalDiscoveryConfig.animalIds`, `MatchConfig.choiceCount`, `MatchConfig.rounds`, `MatchConfig.round.pairId`, `MatchConfig.round.choiceIds`, `FeedConfig.rounds`, `FeedConfig.round.animalId`, `FeedConfig.round.correctFoodId`, `FeedConfig.round.choiceFoodIds`, `FamilyConfig.rounds`, `FamilyConfig.round.childId`, `FamilyConfig.round.correctParentId`, `FamilyConfig.round.parentIds` with 2–3 total candidates, and `GardenConfig.transformIds`/`garden_transform.action`.
 - [X] T007 Implement the bundled manifest loader and two-layer validator in `lib/core/content/content_loader.dart` and `lib/core/content/content_validator.dart`, with structural checks and cross-reference/game-rule checks defined by `data-model.md`; validate duplicate IDs, malformed JSON, enums, asset references, dangling endpoints, exact-one round answers, choice uniqueness/counts, fixed interaction mappings, and release placeholder rejection.
 - [X] T008 Add the bundled content manifest contract at `assets/game_data/content_manifest.json` and schema metadata at `assets/game_data/schema_version.json`; keep content references authoritative in the manifest, mark development placeholders explicitly, and do not claim unresolved product assets are approved.
 - [X] T009 [P] Implement local settings/history persistence in `lib/core/progress/settings_repository.dart`, `lib/core/progress/activity_history_repository.dart`, and `lib/core/progress/progress_models.dart`, citing `CaregiverSettings.soundEnabled`, `CaregiverSettings.narrationEnabled`, `CaregiverSettings.sessionDurationMinutes`, `CaregiverSettings.sessionReminderEnabled`, `CaregiverSettings.schemaVersion`, `ActivityHistoryEntry.activityId`, `ActivityHistoryEntry.openedAt`, and `ActivityHistoryEntry.played`; preserve unknown/malformed raw data, use safe in-memory defaults, write new schema only after a valid setting change or explicit reset, and enforce the 100-entry bound.
 - [X] T010 [P] Implement the foreground-only audio coordinator in `lib/core/audio/audio_coordinator.dart` and asset lookup in `lib/core/audio/audio_asset_lookup.dart`; enforce one narration at a time, latest narration replacement, dropped effects during narration, master sound/narration settings, lifecycle/navigation stop, no stale resume, missing-asset fallback, disposal, and no background playback.
-- [X] T011 [P] Implement transient session and parent-gate state in `lib/core/interaction/session_controller.dart` and `lib/core/interaction/parent_gate_controller.dart`, citing `data-model.md` fields `SessionState.startedAt`, `SessionState.foregroundStartedAt`, `SessionState.activeForegroundDuration`, `SessionState.duration`, `SessionState.reminderState`, `SessionState.stopRequested`, `SessionState.activeActivityId`, and `GateState`; implement Activity-vs-Session separation, foreground-only accumulation, one reminder per session, safe-boundary stop, StopÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢new-session behavior, next-session duration changes, cold-start reset, and the `idle ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ holding ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ confirmation ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ entered` gate transitions.
+- [X] T011 [P] Implement transient session and parent-gate state in `lib/core/interaction/session_controller.dart` and `lib/core/interaction/parent_gate_controller.dart`, citing `data-model.md` fields `SessionState.startedAt`, `SessionState.foregroundStartedAt`, `SessionState.activeForegroundDuration`, `SessionState.duration`, `SessionState.reminderState`, `SessionState.stopRequested`, `SessionState.activeActivityId`, and `GateState`; implement Activity-vs-Session separation, foreground-only accumulation, one reminder per session, safe-boundary stop, Stop→new-session behavior, next-session duration changes, cold-start reset, and the `idle → holding → confirmation → entered` gate transitions.
 - [X] T012 [P] Add reusable accessible controls and feedback primitives in `lib/shared/widgets/accessible_action.dart`, `lib/shared/widgets/choice_card.dart`, and `lib/shared/widgets/feedback_view.dart`, enforcing semantic labels, at least 48x48 logical tap targets, forgiving choices, visual feedback when audio is muted, and no punitive failure state.
 - [X] T013 Implement app bootstrap, portrait theme, route shell, lifecycle observer, and Home/parent route placeholders in `lib/app/app.dart`, `lib/app/routes.dart`, `lib/app/lifecycle_observer.dart`, and `lib/main.dart`; connect lifecycle changes to the audio coordinator and session controller without persisting transient session progress.
 - [X] T014 [P] Add foundational unit tests in `test/unit/content_validator_test.dart`, `test/unit/content_models_test.dart`, `test/unit/settings_migration_test.dart`, `test/unit/history_repository_test.dart`, `test/unit/audio_coordinator_test.dart`, `test/unit/session_controller_test.dart`, and `test/unit/parent_gate_controller_test.dart` covering the canonical `data-model.md` rules, malformed JSON, duplicate IDs, invalid relationships/configuration, missing assets, history bounds, migration safety, audio replacement/interruption, session transitions, and gate edge cases.
@@ -112,18 +112,18 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 
 ## Phase 6: User Story 4 - Find My Family (P1)
 
-**Goal**: Let the child choose the configured parent for a baby animal from a small set of 2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“3 total candidates, including the correct parent.
+**Goal**: Let the child choose the configured parent for a baby animal from a small set of 2–3 total candidates, including the correct parent.
 
-**Independent Test**: Load a valid FamilyConfig round, present one child and 2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“3 total parent candidates, verify only `correctParentId` is correct in that candidate set, allow smaller age-appropriate sets, and allow retry/exit without penalty.
+**Independent Test**: Load a valid FamilyConfig round, present one child and 2–3 total parent candidates, verify only `correctParentId` is correct in that candidate set, allow smaller age-appropriate sets, and allow retry/exit without penalty.
 
 ### Tests for User Story 4
 
-- [X] T030 [P] [US4] Add FamilyConfig validator tests in `test/unit/find_family_validator_test.dart` citing `FamilyConfig.round.childId`, `FamilyConfig.round.correctParentId`, `FamilyConfig.round.parentIds`, and `parent_of.parentId`/`parent_of.childId` from `data-model.md`; enforce 2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“3 total candidates including the correct parent, cover missing answer, dangling IDs, wrong kinds, duplicate/distinctness failures, absent correct parent, multiple valid candidates in one round, and additional global relationships outside the round.
+- [X] T030 [P] [US4] Add FamilyConfig validator tests in `test/unit/find_family_validator_test.dart` citing `FamilyConfig.round.childId`, `FamilyConfig.round.correctParentId`, `FamilyConfig.round.parentIds`, and `parent_of.parentId`/`parent_of.childId` from `data-model.md`; enforce 2–3 total candidates including the correct parent, cover missing answer, dangling IDs, wrong kinds, duplicate/distinctness failures, absent correct parent, multiple valid candidates in one round, and additional global relationships outside the round.
 - [X] T031 [P] [US4] Add Find My Family widget tests in `test/widget/find_family_test.dart` for baby/candidate presentation, choice semantics, gentle correct/incorrect feedback, retry, narration, and immediate exit.
 
 ### Implementation for User Story 4
 
-- [X] T032 [US4] Implement FamilyConfig round loading and round-scoped parent evaluation in `lib/games/find_family/find_family_controller.dart`; accept 2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“3 total configured candidates including the correct parent, use `correctParentId`, and do not impose a global single-parent rule.
+- [X] T032 [US4] Implement FamilyConfig round loading and round-scoped parent evaluation in `lib/games/find_family/find_family_controller.dart`; accept 2–3 total configured candidates including the correct parent, use `correctParentId`, and do not impose a global single-parent rule.
 - [X] T033 [US4] Implement Find My Family UI in `lib/games/find_family/find_family_screen.dart` with accessible parent choices, positive feedback, retryable behavior, and no failure state.
 - [X] T034 [US4] Integrate Find My Family with navigation, descriptive history, and lifecycle-safe audio disposal in `lib/games/find_family/find_family_screen.dart`.
 
@@ -161,7 +161,7 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 ### Tests for User Story 6
 
 - [X] T040 [P] [US6] Add parent-area widget tests in `test/widget/parent_area_test.dart` for three-second hold success, early release, movement cancellation, ordinary child taps, background reset, confirmation success, confirmation timeout, and no strong-authentication claim.
-- [ ] T041 [P] [US6] Add session lifecycle widget/integration tests in `test/widget/session_lifecycle_test.dart` and `integration_test/session_lifecycle_test.dart` for game A ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Home ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ game B cumulative foreground time, Home non-reset, background/resume exclusion, cold-start reset, no-duration behavior, one reminder per session, safe-boundary Stop, StopÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢new Session, and duration-change-next-session behavior.
+- [ ] T041 [P] [US6] Add session lifecycle widget/integration tests in `test/widget/session_lifecycle_test.dart` and `integration_test/session_lifecycle_test.dart` for game A → Home → game B cumulative foreground time, Home non-reset, background/resume exclusion, cold-start reset, no-duration behavior, one reminder per session, safe-boundary Stop, Stop→new Session, and duration-change-next-session behavior.
 - [ ] T042 [P] [US6] Add parent settings/history tests in `test/widget/settings_history_test.dart` for sound/narration toggles, valid setting persistence, 100-entry history bound, reset, supported migration, and unknown/malformed schema safe defaults without deleting raw data.
 
 ### Implementation for User Story 6
@@ -184,10 +184,10 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 - [ ] T049 [P] Add offline, portrait phone/tablet, accessibility, audio interruption, and all-five-game integration scenarios in `integration_test/mvp_smoke_test.dart` following `quickstart.md`; do not add landscape or network scenarios.
 - [X] T050 [P] Add performance measurement notes and device-profile capture in `docs/qa/mvp_device_validation.md` for Android 10/API 29+, ARM64/arm64-v8a, 3 GB RAM target profiles, portrait phones with at least 720 pixels on the shorter dimension, and a recorded portrait tablet profile; record measurable launch, interaction, memory, and audio thresholds before sign-off without fabricating results.
 - [ ] T051 Run `flutter analyze`, `flutter test`, the planned development/release content-validator commands, and `flutter test integration_test`; record results and known limitations in `docs/qa/mvp_validation_report.md` without claiming success before commands actually run.
-- [ ] T052 Review final bundled content, MÃƒÂ¡Ã‚ÂºÃ‚Â§m artwork, recorded narration, animal media, and relationship approvals against `spec.md Ãƒâ€šÃ‚Â§9`, `data-model.md`, and `assets/game_data/content_manifest.json`; block release validation if any required production asset or explicitly authored relationship remains unresolved.
-- [X] T053 [P] Record the approved MÃƒÂ¡Ã‚ÂºÃ‚Â§m production brief and final-art review checklist in `docs/content/mascot_asset_brief.md`; keep the sprout direction, color, silhouette, expressions, and excluded customization/evolution scope explicit without creating or claiming a final asset.
+- [ ] T052 Review final bundled content, Mầm artwork, recorded narration, animal media, and relationship approvals against `spec.md §9`, `data-model.md`, and `assets/game_data/content_manifest.json`; block release validation if any required production asset or explicitly authored relationship remains unresolved.
+- [X] T053 [P] Record the approved Mầm production brief and final-art review checklist in `docs/content/mascot_asset_brief.md`; keep the sprout direction, color, silhouette, expressions, and excluded customization/evolution scope explicit without creating or claiming a final asset.
 - [X] T054 [P] Record the recorded-human-Vietnamese narration recording, stable naming, quality-check, and approval workflow in `docs/content/narration_recording_workflow.md`; keep runtime TTS excluded and do not claim recordings exist.
-- [X] T055 [P] Prepare the exact ten-animal content review checklist and relationship-entry approval workflow in `docs/content/animal_content_review.md`; require explicit product-owner-approved `food_for` and `parent_of` manifest entries, enforce round-scoped answers and the 2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“3 parent-candidate bound, and reject invented relationships.
+- [X] T055 [P] Prepare the exact ten-animal content review checklist and relationship-entry approval workflow in `docs/content/animal_content_review.md`; require explicit product-owner-approved `food_for` and `parent_of` manifest entries, enforce round-scoped answers and the 2–3 parent-candidate bound, and reject invented relationships.
 
 ---
 
@@ -197,15 +197,15 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 
 - **Phase 1 Setup**: no dependencies.
 - **Phase 2 Foundational**: depends on Phase 1 and blocks every user story.
-- **US1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“US5**: depend on Phase 2; each is independently testable after foundation. They may be parallelized by separate owners, but share the content/audio/navigation foundation.
+- **US1–US5**: depend on Phase 2; each is independently testable after foundation. They may be parallelized by separate owners, but share the content/audio/navigation foundation.
 - **US6**: depends on Phase 2 and should integrate after the app shell exists; its lifecycle tests exercise all activities.
 - **Phase 9 Polish**: depends on the desired user stories and approved pre-implementation decision gates.
 
 ### User Story Dependencies
 
 - **US1**: Phase 2 only; recommended first vertical slice and MVP demonstration.
-- **US2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“US5**: Phase 2 only; no game depends on another game's rules.
-- **US6**: Phase 2 plus app routes; validates cross-cutting session/history behavior across US1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“US5.
+- **US2–US5**: Phase 2 only; no game depends on another game's rules.
+- **US6**: Phase 2 plus app routes; validates cross-cutting session/history behavior across US1–US5.
 
 ### Within Each User Story
 
@@ -215,7 +215,7 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 
 ### Parallel Opportunities
 
-- T005ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“T012 can be parallelized by file ownership after T001ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“T004, except tasks sharing the same model/validator files.
+- T005–T012 can be parallelized by file ownership after T001–T004, except tasks sharing the same model/validator files.
 - Within each story, test files marked `[P]` can be prepared in parallel, and the five game stories can proceed in parallel after Phase 2.
 - T047, T049, and T050 can be parallelized after the relevant implementation is complete.
 - Do not parallelize tasks that modify the same controller, repository, manifest, or route file.
@@ -224,11 +224,11 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 
 ```text
 After Phase 2:
-- US1: T015/T016 tests, then T017ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“T019
-- US2: T020/T021 tests, then T022ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“T024
-- US3: T025/T026 tests, then T027ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“T029
-- US4: T030/T031 tests, then T032ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“T034
-- US5: T035/T036 tests, then T037ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“T039
+- US1: T015/T016 tests, then T017–T019
+- US2: T020/T021 tests, then T022–T024
+- US3: T025/T026 tests, then T027–T029
+- US4: T030/T031 tests, then T032–T034
+- US5: T035/T036 tests, then T037–T039
 
 After game stories are integrated:
 - T047 content fixtures
@@ -242,8 +242,8 @@ After game stories are integrated:
 
 1. Complete Phase 1 and Phase 2.
 2. Complete US1 as the first vertical slice.
-3. Validate offline Home ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Animal Discovery ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ audio ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ exit independently.
-4. Add US2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“US5 one fixed game at a time.
+3. Validate offline Home → Animal Discovery → audio → exit independently.
+4. Add US2–US5 one fixed game at a time.
 5. Add US6 caregiver/session controls and cross-cutting lifecycle validation.
 6. Complete Phase 9 only after unresolved content/performance/asset gates are explicitly decided.
 
@@ -262,9 +262,4 @@ After game stories are integrated:
 - `[US#]` maps a task to an independently testable user story.
 - `data-model.md` is canonical for constrained fields and game-validator rules; tasks cite the relevant entity/field rather than redefining it.
 - No task claims that the scaffold, validator, assets, tests, or commands already exist or have passed.
-
-
-
-
-
 
