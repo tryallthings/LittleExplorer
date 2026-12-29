@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'choice_card.dart';
 import 'feedback_view.dart';
+import '../../core/progress/activity_history_tracker.dart';
 
 class GameChoiceScreen extends StatefulWidget {
   const GameChoiceScreen({
@@ -10,17 +11,29 @@ class GameChoiceScreen extends StatefulWidget {
     required this.prompt,
     required this.choices,
     required this.correctId,
+    this.activityId = '',
   });
   final String title;
   final String prompt;
   final List<String> choices;
   final String correctId;
+  final String activityId;
   @override
   State<GameChoiceScreen> createState() => _GameChoiceScreenState();
 }
 
 class _GameChoiceScreenState extends State<GameChoiceScreen> {
   String? selected;
+  late final ActivityHistoryTracker _history;
+  @override
+  void initState() {
+    super.initState();
+    _history = ActivityHistoryTracker(
+      widget.activityId.isEmpty ? widget.title : widget.activityId,
+    );
+    _history.open().then((_) => _history.markPlayed());
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(widget.title)),

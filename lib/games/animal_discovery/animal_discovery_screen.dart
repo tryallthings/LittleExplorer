@@ -1,21 +1,33 @@
 import 'package:flutter/material.dart';
 
+import '../../core/progress/activity_history_tracker.dart';
+
 class GameShell extends StatefulWidget {
   const GameShell({
     super.key,
     required this.title,
     required this.prompt,
     required this.choices,
+    this.activityId = 'animal_discovery',
   });
   final String title;
   final String prompt;
   final List<String> choices;
+  final String activityId;
   @override
   State<GameShell> createState() => _GameShellState();
 }
 
 class _GameShellState extends State<GameShell> {
   String? message;
+  late final ActivityHistoryTracker _history;
+  @override
+  void initState() {
+    super.initState();
+    _history = ActivityHistoryTracker(widget.activityId);
+    _history.open().then((_) => _history.markPlayed());
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(widget.title)),
