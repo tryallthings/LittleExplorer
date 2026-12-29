@@ -31,9 +31,21 @@ class SessionController extends ChangeNotifier {
       stopRequested = false;
       duration = sessionDuration;
     }
+    if (activeActivityId != null &&
+        activeActivityId != activityId &&
+        foregroundStartedAt != null) {
+      activeForegroundDuration += now.difference(foregroundStartedAt!);
+      foregroundStartedAt = now;
+    }
     activeActivityId = activityId;
     foregroundStartedAt ??= now;
     notifyListeners();
+  }
+
+  /// Home is part of the session navigation but is not foreground play time.
+  void enterHome(DateTime now) {
+    activeActivityId = 'home';
+    pause(now);
   }
 
   void pause(DateTime now) {
@@ -50,10 +62,27 @@ class SessionController extends ChangeNotifier {
   }
 
   bool tick(DateTime now) {
-    if (duration != null && elapsed(now) >= duration! && !reminderShown) {
+    if (duration != null &&
+        elapsed(now) >= duration! &&
+        reminderState == ReminderState.notDue) {
+      reminderState = ReminderState.pendingBoundary;
+      notifyListeners();
+      return true;
+    }
+    return false;
+  }
+
+  /// Call after the current narration/feedback has finished and the activity
+  /// is idle. This is the only point where a reminder may be presented.
+  bool completeNaturalBoundary() {
+    if (reminderState == ReminderState.pendingBoundary && !reminderShown) {
       reminderShown = true;
       reminderState = ReminderState.shown;
       notifyListeners();
+      return true;
+    }
+    if (stopRequested) {
+      reset();
       return true;
     }
     return false;
@@ -65,9 +94,7 @@ class SessionController extends ChangeNotifier {
   }
 
   void applySafeBoundary() {
-    if (stopRequested) {
-      reset();
-    }
+    completeNaturalBoundary();
   }
 
   void reset() {

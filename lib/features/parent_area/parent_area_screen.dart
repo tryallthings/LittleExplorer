@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'caregiver_settings_view.dart';
 import 'activity_history_view.dart';
 import 'session_reminder_view.dart';
+import '../../core/interaction/session_controller.dart';
 
 class ParentAreaScreen extends StatelessWidget {
-  const ParentAreaScreen({super.key});
+  const ParentAreaScreen({super.key, this.sessionController});
+  final SessionController? sessionController;
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Khu vực người chăm sóc')),
@@ -16,9 +18,16 @@ class ParentAreaScreen extends StatelessWidget {
         const SizedBox(height: 24),
         const ActivityHistoryView(),
         const SizedBox(height: 24),
-        SessionReminderView(onStop: _stop),
+        SessionReminderView(
+          onStop: () {
+            sessionController?.requestStop();
+            sessionController?.completeNaturalBoundary();
+            if (context.mounted) {
+              Navigator.of(context).popUntil((route) => route.isFirst);
+            }
+          },
+        ),
       ],
     ),
   );
-  static void _stop() {}
 }
