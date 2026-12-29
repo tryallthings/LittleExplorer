@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart';
+class ParentGateView extends StatefulWidget { const ParentGateView({super.key, required this.onEntered}); final VoidCallback onEntered; @override State<ParentGateView> createState() => _ParentGateViewState(); }
+class _ParentGateViewState extends State<ParentGateView> { bool held = false; @override Widget build(BuildContext context) => Center(child: Column(mainAxisSize: MainAxisSize.min, children: [const Text('Nhấn và giữ để mở khu vực người chăm sóc trong 3 giây.'), const SizedBox(height: 16), GestureDetector(onLongPress: () { setState(() => held = true); }, child: FilledButton(onPressed: held ? widget.onEntered : null, child: Text(held ? 'Nhấn lần nữa để vào' : 'Nhấn và giữ')))])); }

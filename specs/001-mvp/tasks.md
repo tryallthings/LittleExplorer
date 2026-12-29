@@ -17,10 +17,10 @@ description: "Dependency-ordered implementation tasks for Little Explorer MVP"
 
 **Purpose**: Create the minimum Flutter project and repository layout required by the plan.
 
-- [ ] T001 Create the Flutter Android project scaffold and package metadata in `pubspec.yaml`, `android/`, and `lib/` using the repository-approved Flutter/Dart SDK versions; do not add packages beyond the plan.
-- [ ] T002 Configure Android 10+ support and portrait-only orientation in `android/app/src/main/AndroidManifest.xml` and the Android project configuration without adding network permissions.
-- [ ] T003 Configure the approved Flutter dependencies, bundled asset directories, and test tooling in `pubspec.yaml` for `shared_preferences`, `just_audio`, `assets/audio/`, `assets/game_data/`, `assets/images/`, `test/`, and `integration_test/`.
-- [ ] T004 Create the feature-oriented source and test directories from `plan.md` under `lib/`, `test/unit/`, `test/widget/`, and `integration_test/`; keep the directories empty of product behavior until the foundational tasks are complete.
+- [X] T001 Create the Flutter Android project scaffold and package metadata in `pubspec.yaml`, `android/`, and `lib/` using the repository-approved Flutter/Dart SDK versions; do not add packages beyond the plan.
+- [X] T002 Configure Android 10+ support and portrait-only orientation in `android/app/src/main/AndroidManifest.xml` and the Android project configuration without adding network permissions.
+- [X] T003 Configure the approved Flutter dependencies, bundled asset directories, and test tooling in `pubspec.yaml` for `shared_preferences`, `just_audio`, `assets/audio/`, `assets/game_data/`, `assets/images/`, `test/`, and `integration_test/`.
+- [X] T004 Create the feature-oriented source and test directories from `plan.md` under `lib/`, `test/unit/`, `test/widget/`, and `integration_test/`; keep the directories empty of product behavior until the foundational tasks are complete.
 
 **Checkpoint**: The scaffold is present, Android configuration is portrait-only and offline-safe, and the planned dependencies/assets are declared.
 
