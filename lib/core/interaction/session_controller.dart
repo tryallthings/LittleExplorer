@@ -1,11 +1,14 @@
 import 'package:flutter/foundation.dart';
 
+enum ReminderState { notDue, pendingBoundary, shown }
+
 class SessionController extends ChangeNotifier {
   DateTime? startedAt;
   DateTime? foregroundStartedAt;
   Duration activeForegroundDuration = Duration.zero;
   Duration? duration;
   bool reminderShown = false;
+  ReminderState reminderState = ReminderState.notDue;
   bool stopRequested = false;
   String? activeActivityId;
   bool get reminderDue =>
@@ -24,6 +27,7 @@ class SessionController extends ChangeNotifier {
       startedAt = now;
       activeForegroundDuration = Duration.zero;
       reminderShown = false;
+      reminderState = ReminderState.notDue;
       stopRequested = false;
       duration = sessionDuration;
     }
@@ -48,6 +52,7 @@ class SessionController extends ChangeNotifier {
   bool tick(DateTime now) {
     if (duration != null && elapsed(now) >= duration! && !reminderShown) {
       reminderShown = true;
+      reminderState = ReminderState.shown;
       notifyListeners();
       return true;
     }
@@ -71,6 +76,7 @@ class SessionController extends ChangeNotifier {
     activeForegroundDuration = Duration.zero;
     duration = null;
     reminderShown = false;
+    reminderState = ReminderState.notDue;
     stopRequested = false;
     activeActivityId = null;
     notifyListeners();

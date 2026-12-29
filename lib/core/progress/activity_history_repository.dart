@@ -8,6 +8,13 @@ class ActivityHistoryRepository {
   ActivityHistoryRepository(this.preferences);
   final SharedPreferences preferences;
   static const key = 'activity_history';
+  Future<void> recordOpened(String activityId, {DateTime? now}) => add(
+    ActivityHistoryEntry(
+      activityId: activityId,
+      openedAt: now ?? DateTime.now(),
+    ),
+  );
+  Future<void> recordPlayed(String activityId) => markPlayed(activityId);
   List<ActivityHistoryEntry> load() {
     try {
       final value = jsonDecode(preferences.getString(key) ?? '[]');
